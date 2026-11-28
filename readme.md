@@ -59,6 +59,9 @@ pipx install system-prompt-builder
 pipx upgrade system-prompt-builder
 ```
 
+Evaluation dependencies are included by default; model credentials and provider
+configuration remain your responsibility.
+
 For development, install the locked environment with Pipenv:
 
 ```bash
@@ -166,8 +169,8 @@ Build and validate the wheel and source distribution:
 just package-check
 ```
 
-The project uses Click, Chevron, PyYAML, pytest, Ruff, mypy, Sphinx, and
-optional DeepEval, `llm`, and LLMLingua integrations.
+The project uses Click, Chevron, PyYAML, DeepEval, `llm`, pytest, Ruff, mypy,
+and Sphinx, with an optional LLMLingua integration.
 
 ## License
 

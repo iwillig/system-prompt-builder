@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "system-prompt-builder"
-version = "0.3.2"
+version = "0.3.3"
 description = "Compose reproducible system prompts from Markdown and reusable skills."
 readme = "readme.md"
 license = "AGPL-3.0-or-later"
@@ -15,9 +15,12 @@ classifiers = [
   "Operating System :: OS Independent",
   "Programming Language :: Python :: 3 :: Only",
   "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
 ]
 dependencies = [
   "chevron>=0.14.0",
+  "deepeval>=3",
+  "llm>=0.27",
   "click>=8.1.8",
   "PyYAML>=6.0.2",
   "python-dotenv>=1.0",
@@ -25,7 +28,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-eval = ["deepeval>=3", "llm>=0.27"]
+eval = []
 llmlingua = ["llmlingua>=0.2.2"]
 
 [project.urls]

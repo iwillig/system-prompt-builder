@@ -16,11 +16,8 @@ The launcher requires this cached model:
 unsloth/Qwen3.8-27B-GGUF:Q8_0
 ```
 
-Install the evaluation dependencies:
-
-```bash
-pipenv run pip install '.[eval]'
-```
+Install the development environment with `pipenv sync --dev`. Evaluation
+dependencies are included in the default installation.
 
 ## Start the server
 
