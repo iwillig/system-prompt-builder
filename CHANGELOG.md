@@ -7,6 +7,15 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-11-28
+
+### Changed
+
+- Install evaluation dependencies by default, and verify clean installations
+  without requiring model credentials.
+- Update the Homebrew formula and its evaluation dependency checks.
+- Use Python 3.15 for the development and CI environments.
+
 ## [0.3.2] - 2026-11-12
 
 ### Added

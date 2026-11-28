@@ -2,17 +2,11 @@ Evaluation and benchmarks
 =========================
 
 System Prompt Builder can call a model through Simon Willison's ``llm`` library
-and score the responses with DeepEval. Evaluation is optional and uses the
-``eval`` package extra.
+and score the responses with DeepEval. The default installation includes both
+libraries; no evaluation extra is required.
 
-Install evaluation dependencies
--------------------------------
-
-From a checkout, install the optional dependencies into the active environment:
-
-.. code-block:: console
-
-   $ pip install '.[eval]'
+Configure evaluation
+--------------------
 
 Configure generation and judge models through ``llm``. Credentials remain the
 responsibility of the selected ``llm`` provider or plugin.

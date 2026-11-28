@@ -237,8 +237,8 @@ def run_evaluation(
         )
     except ImportError as error:
         raise ValueError(
-            "Evaluation dependencies are not installed; install the eval "
-            "optional dependency"
+            "Failed to load evaluation dependencies; reinstall "
+            f"system-prompt-builder: {error}"
         ) from error
 
     if not suite.judge_model:

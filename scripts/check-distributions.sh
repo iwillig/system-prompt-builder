@@ -23,6 +23,13 @@ for distribution in "$wheel" "$source_distribution"; do
   python -m venv "$environment"
   "$environment/bin/python" -m pip install --disable-pip-version-check "$distribution"
   "$environment/bin/spb" --help > /dev/null
+  "$environment/bin/python" - <<'PY'
+import llm
+from deepeval.metrics import AnswerRelevancyMetric, GEval
+from deepeval.models.base_model import DeepEvalBaseLLM
+from deepeval.test_case import LLMTestCase, SingleTurnParams, ToolCall
+PY
+  "$environment/bin/python" -m pip check
 
   project="$environment/smoke-test"
   mkdir -p "$project/.spb/prompts" "$project/.spb/layouts"

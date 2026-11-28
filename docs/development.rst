@@ -1,7 +1,7 @@
 Development
 ===========
 
-The development workflow uses Python 3.14, Pipenv, Just, pytest, Hegel, Ruff,
+The development workflow uses Python 3.15, Pipenv, Just, pytest, Hegel, Ruff,
 mypy, and Sphinx.
 
 Set up the environment
@@ -117,7 +117,9 @@ uses it as the GitHub release notes. The PyPI workflow then checks out the tag,
 builds and validates the distributions, verifies that the tag is
 ``v<project-version>``, and publishes through PyPI trusted publishing.
 
-The repository also contains a local Homebrew formula for the current release.
+The repository also contains a local Homebrew formula. Its resources may be
+prepared for the next release while its tag still points to the current one;
+update the tag and verify the resources against the release before installing.
 From a checkout, run:
 
 .. code-block:: console
