@@ -7,6 +7,21 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-11-29
+
+### Added
+
+- Experimental named prompt catalog configuration and the
+  `spb.catalog.list_catalog()` API for static validation and listing of source
+  and artifact entries. Listing does not render prompts or contact providers.
+- Project validation checks configured catalog entries, including duplicate
+  keys, unsupported fields and paths that escape the project root.
+
+### Limitations
+
+- Catalog source resolution, artifact verification and SCAM integration are not
+  yet implemented. The catalog API and schema remain experimental.
+
 ## [0.3.3] - 2026-11-28
 
 ### Changed
