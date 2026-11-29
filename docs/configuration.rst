@@ -107,6 +107,34 @@ under ``build/`` are not moved; render again to write to
         - prompt: .spb/prompts/project-assistant.md
           harness: pi_agent
 
+``prompts`` (experimental)
+   Optional mapping of named source or artifact definitions. Catalog keys use
+   lowercase letters, digits, underscores and hyphens, beginning with a letter.
+   Paths are project-root-relative, cannot contain ``..``, and existing symlinks
+   must resolve within the project. Artifact files need not exist during static
+   validation. Values in ``variables`` must be strings; do not put secrets in
+   configuration.
+
+   .. code-block:: yaml
+
+      prompts:
+        coding-live:
+          kind: source
+          prompt: .spb/prompts/coding.md
+          harness: pi_agent
+          variables:
+            style: concise
+        coding-release:
+          kind: artifact
+          prompt: .spb/build/pi_agent/coding.md
+          manifest: .spb/build/pi_agent/coding.manifest.yaml
+
+   ``spb.catalog.list_catalog(project_root)`` validates and lists entries without
+   rendering or contacting providers. This is an experimental parsing API only:
+   artifact verification and source resolution are not yet implemented. Listing
+   is not a guarantee that later reads are safe from replacement or that an
+   artifact is authentic.
+
 ``links``
    Optional list of ``source`` and ``destination`` paths, relative to the project
    root. Run ``spb link`` after rendering to create these symbolic links. Sources

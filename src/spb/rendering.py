@@ -162,6 +162,10 @@ def validate_project(project_root: Path) -> list[Path]:
     harnesses = _supported_harnesses(config)
     configured_links(config, project_root)
     configured_renders(config, project_root)
+    if "prompts" in config:
+        from spb.catalog import list_catalog
+
+        list_catalog(project_root)
     _project_name(config)
     prompts_dir = project_root / ".spb" / "prompts"
     if not prompts_dir.is_dir():
