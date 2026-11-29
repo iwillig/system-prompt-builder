@@ -13,7 +13,7 @@ import click
 import yaml
 from dotenv import load_dotenv
 
-from spb.compression import CompressionResult, compress_rendered_prompt
+from spb.compression import compress_rendered_prompt
 from spb.evaluation import (
     compare_evaluation_runs,
     group_mean_scores,
@@ -31,9 +31,9 @@ from spb.fragment_eval import (
 )
 from spb.initialization import initialize_project
 from spb.links import configured_links
+from spb.manifest import build_manifest
 from spb.render_config import configured_renders
 from spb.rendering import (
-    RenderedPrompt,
     ResolvedSkill,
     render_prompt,
     validate_project,
@@ -218,7 +218,9 @@ def _render_one(
 
     output_path = project_root / ".spb" / "build" / harness / f"{prompt.stem}.md"
     manifest_path = output_path.with_suffix(".manifest.yaml")
-    manifest = _manifest(prompt, harness, result, compression)
+    manifest = build_manifest(
+        prompt, harness, result, compression, include_nonsecret_variables=True
+    )
     try:
         replacing = _check_release_collision(
             output_path, manifest_path, manifest, replace_release
@@ -903,66 +905,6 @@ def _atomic_write(path: Path, content: str) -> None:
         temporary.write(content)
         temporary_path = Path(temporary.name)
     temporary_path.replace(path)
-
-
-def _manifest(
-    prompt: Path,
-    harness: str,
-    result: RenderedPrompt,
-    compression: CompressionResult | None,
-) -> dict[str, Any]:
-    visible_variables, redacted_variables = _redact_variables(result.variables)
-    manifest: dict[str, Any] = {
-        "name": result.name,
-        "version": result.version,
-        "source": str(prompt),
-        "source_sha256": _sha256(prompt.read_text(encoding="utf-8")),
-        "harness": harness,
-        "rendered_sha256": _sha256(result.content),
-        "variables": visible_variables,
-        "redacted_variables": redacted_variables,
-        "skills": [
-            {
-                "reference": skill.reference,
-                "path": str(skill.path),
-                "sha256": skill.sha256,
-            }
-            for skill in result.skills
-        ],
-        "fragments": [
-            {
-                "alias": fragment.alias,
-                "path": str(fragment.path),
-                "sha256": fragment.sha256,
-                "mode": fragment.mode,
-            }
-            for fragment in result.fragments
-        ],
-    }
-    if result.layout is not None:
-        manifest["layout"] = {
-            "path": str(result.layout.path),
-            "sha256": result.layout.sha256,
-        }
-    if compression is not None:
-        manifest["compression"] = {
-            "compressor": compression.compressor,
-            "settings": compression.settings,
-            "sha256": _sha256(compression.content),
-        }
-    return manifest
-
-
-def _redact_variables(variables: dict[str, Any]) -> tuple[dict[str, Any], list[str]]:
-    secret_words = ("password", "secret", "token", "key")
-    visible: dict[str, Any] = {}
-    redacted: list[str] = []
-    for name, value in variables.items():
-        if any(word in name.lower() for word in secret_words):
-            redacted.append(name)
-        else:
-            visible[name] = value
-    return visible, redacted
 
 
 def _check_tool_call_expectations(results: tuple[dict[str, Any], ...]) -> None:

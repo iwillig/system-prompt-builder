@@ -28,6 +28,7 @@ configuration, writing prompts, or automating the CLI.
    :caption: Integrations
 
    eca
+   prompt-resolution
 
 .. toctree::
    :maxdepth: 1

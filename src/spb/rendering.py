@@ -77,6 +77,7 @@ class RenderedPrompt:
     rendered_fragments: dict[str, str] = field(default_factory=dict)
     compressible_fragments: tuple[str, ...] = ()
     tool_metadata: tuple[dict[str, Any], ...] = ()
+    source_sha256: str | None = None
 
 
 def render_prompt(
@@ -92,7 +93,7 @@ def render_prompt(
         (project_root / ".spb" / "prompts").resolve()
     ):
         raise ValueError("Prompt must be under .spb/prompts/")
-    metadata, body = _read_prompt(prompt_path)
+    metadata, body, source_sha256 = _read_prompt(prompt_path)
     tools = _tools_for_harness(config, harness)
     version = _semantic_version(metadata)
     resolved_variables = _resolve_variables(metadata, variables or {})
@@ -153,6 +154,7 @@ def render_prompt(
         rendered_fragments=rendered_fragments,
         compressible_fragments=compressible,
         tool_metadata=tuple(tools),
+        source_sha256=source_sha256,
     )
 
 
@@ -173,7 +175,7 @@ def validate_project(project_root: Path) -> list[Path]:
     prompt_paths = sorted(prompts_dir.glob("**/*.md"))
     _tools_for_harness(config, harnesses[0])
     for prompt_path in prompt_paths:
-        metadata, body = _read_prompt(prompt_path)
+        metadata, body, _ = _read_prompt(prompt_path)
         layout_path = _layout_path(project_root, metadata)
         fragments = _fragment_bindings(project_root, metadata, body, prompt_path)
         _compressible_fragments(metadata, fragments)
@@ -270,7 +272,7 @@ def _validate_identifier(value: Any, label: str) -> None:
         raise ValueError(f"{label} must use snake_case: {value}")
 
 
-def _read_prompt(path: Path) -> tuple[dict[str, Any], str]:
+def _read_prompt(path: Path) -> tuple[dict[str, Any], str, str]:
     source = path.read_text(encoding="utf-8")
     if not source.startswith("---\n"):
         raise ValueError(f"Prompt {path} must begin with YAML front matter")
@@ -278,7 +280,7 @@ def _read_prompt(path: Path) -> tuple[dict[str, Any], str]:
     metadata = yaml.safe_load(front_matter)
     if not isinstance(metadata, dict):
         raise ValueError(f"Prompt {path} front matter must be a YAML mapping")
-    return metadata, body
+    return metadata, body, hashlib.sha256(source.encode("utf-8")).hexdigest()
 
 
 def _fragment_bindings(
