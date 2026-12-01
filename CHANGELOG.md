@@ -7,6 +7,27 @@ and the project uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-01
+
+### Added
+
+- Named catalog resolution for source prompts and verified artifacts, including
+  legacy and version 1 manifests, previously released in 0.5.0rc1.
+- A public manifest builder with variable values hidden by default, and
+  structured source and artifact provenance.
+
+### Changed
+
+- Rendered manifests carry a format version and record the prompt source hash
+  captured at render time. The CLI keeps its existing variable-redaction
+  behavior; do not rely on name-based redaction to protect secrets.
+
+### Limitations
+
+- Catalogs and manifests are trusted input. Hash verification does not prove
+  authorship, and concurrent filesystem changes are not protected against.
+- The resolver API is experimental; the SCAM integration is not yet complete.
+
 ## [0.5.0rc1] - 2026-11-29
 
 ### Added

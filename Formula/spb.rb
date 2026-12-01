@@ -3,8 +3,8 @@ class Spb < Formula
 
   desc "Compose reproducible, versioned system prompts"
   homepage "https://github.com/iwillig/system-prompt-builder"
-  url "https://github.com/iwillig/system-prompt-builder.git", tag: "v0.5.0rc1"
-  version "0.5.0rc1"
+  url "https://github.com/iwillig/system-prompt-builder.git", tag: "v0.5.0"
+  version "0.5.0"
   license "AGPL-3.0-or-later"
 
   depends_on "rust" => :build
